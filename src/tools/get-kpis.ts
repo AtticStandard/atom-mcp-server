@@ -1,7 +1,7 @@
 // ============================================================
 // Tool: get_kpis
 // The nine published market KPIs (kpi_market_snapshot) at the
-// week the site shows. Fully public.
+// week the site shows, latest week only. Fully public.
 // ============================================================
 
 import { z } from "zod";
@@ -15,23 +15,22 @@ export const getKpisSchema = {
     .string()
     .optional()
     .describe("Optional group: 'Price structure', 'Price dynamics' or 'Competition'"),
-  weeks: z.coerce.number().int().min(1).max(52).default(1).describe("Weeks of history per KPI (default 1, latest only)"),
 };
 
 export async function handleGetKpis(params: z.infer<z.ZodObject<typeof getKpisSchema>>, tier: Tier) {
   const gate = await getActiveDate();
-  const filters = gate ? [`date=lte.${enc(gate)}`] : [];
+  const filters = gate ? [`date=eq.${enc(gate)}`] : [];
   const codes = Object.keys(MARKET_KPIS);
 
   const rows = await queryTable<Record<string, any>>("kpi_market_snapshot", filters, {
     select:
       "kpi_code,date,value,p25,p75,population,secondary_value,secondary_label,value_wow,value_mom,value_vs_base",
     order: "date.desc",
-    limit: codes.length * params.weeks + 50,
+    limit: codes.length + 50,
   });
   if (rows.length === 0) return errorResult("get_kpis", "Market KPIs are not available right now.");
 
-  const dates = [...new Set(rows.map((r) => String(r.date).slice(0, 10)))].sort().reverse().slice(0, params.weeks);
+  const dates = [...new Set(rows.map((r) => String(r.date).slice(0, 10)))].sort().reverse().slice(0, 1);
   const latest = dates[0];
 
   const kpis = rows
