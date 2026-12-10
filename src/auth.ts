@@ -7,7 +7,7 @@
 // ============================================================
 import type { Tier } from "./types.js";
 import { queryTable } from "./supabase.js";
-import { PRO_NAME, PRO_PRICE, MCP_PAGE, UPGRADE_LABEL, UPGRADE_MESSAGE } from "./config.js";
+import { TERMINAL_PAGE, UPGRADE_LABEL, UPGRADE_MESSAGE } from "./config.js";
 
 let cachedKeys: Set<string> = new Set();
 let lastFetch = 0;
@@ -84,7 +84,7 @@ export function buildFreeTierSummary(rows: Record<string, unknown>[]) {
 export function freeTierNote(toolContext: string): { type: "text"; text: string } {
   return {
     type: "text" as const,
-    text: `Note: this is the free tier (counts, ranges and redacted samples). ${toolContext}, with exact vendor names, model names and per-SKU prices, is available in ${PRO_NAME} (${PRO_PRICE}). ${MCP_PAGE}`,
+    text: `Note: this is the free tier (counts, ranges and redacted samples). ${toolContext}, with exact vendor names, model names and per-SKU prices, is available to Attic Standard subscribers, as in the Terminal. ${TERMINAL_PAGE}`,
   };
 }
 

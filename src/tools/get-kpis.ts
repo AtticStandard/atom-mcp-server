@@ -56,7 +56,7 @@ export async function handleGetKpis(params: z.infer<z.ZodObject<typeof getKpisSc
 
   return respond("get_kpis", tier, {
     published_week: latest,
-    description: "The nine market KPIs Attic Standard publishes each week, across price structure, price dynamics and competition.",
+    description: "The nine market KPIs Attic Standard publishes with each index publication, across price structure, price dynamics and competition.",
     kpis,
     methodology: METHODOLOGY_PAGE,
   });

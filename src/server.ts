@@ -8,7 +8,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { resolveTier } from "./auth.js";
-import { SERVER_NAME, SERVER_VERSION, PRO_NAME, PRO_PRICE, MCP_PAGE, SITE, PUBLIC_URL, ICON_PATH } from "./config.js";
+import { SERVER_NAME, SERVER_VERSION, PRO_NAME, TERMINAL_PAGE, SITE, PUBLIC_URL, ICON_PATH } from "./config.js";
 import type { Tier } from "./types.js";
 
 import { getIndexBenchmarksSchema, handleGetIndexBenchmarks } from "./tools/get-index-benchmarks.js";
@@ -38,7 +38,7 @@ const readOnly = {
 };
 
 const FREE = "Free: fully public, the same figures atticstandard.com publishes.";
-const TIERED = `Free tier returns counts, ranges and redacted samples; ${PRO_NAME} (${PRO_PRICE}, ${MCP_PAGE}) returns vendor names, model names and exact prices.`;
+const TIERED = `Free tier returns counts, ranges and redacted samples; subscribers (${TERMINAL_PAGE}) get vendor names, model names and exact prices.`;
 const UNITS = "Token prices are per 1,000 tokens; other modalities use their own unit (per image, per second, per minute, per 1,000 characters).";
 
 type Handler = (params: any, tier: Tier) => Promise<any>;
@@ -95,7 +95,7 @@ Examples:
   add(
     "get_price_history",
     "Price history",
-    `Weekly history. With index_code: the index series (benchmark level, May 2026 = 100 or October 19, 2026 = 100 for regional EUR and CNY versions, and the spot price with its 25th and 75th percentiles) for up to 260 weeks; free. With model_name: every vendor's price for that model week by week, showing when each SKU was repriced; ${PRO_NAME}.
+    `History by published week. With index_code: the index series (benchmark level, May 2026 = 100 or October 19, 2026 = 100 for regional EUR and CNY versions, and the spot price with its 25th and 75th percentiles) for up to 260 weeks; free. With model_name: every vendor's price for that model week by week, showing when each SKU was repriced; subscribers only.
 
 ${UNITS}
 
@@ -109,7 +109,7 @@ Examples:
   add(
     "get_kpis",
     "Market KPIs",
-    `The nine market KPIs Attic Standard publishes each week.
+    `The nine market KPIs Attic Standard publishes with each index publication.
 - Price structure: output premium, caching discount, caching availability
 - Price dynamics: repricing activity, repricing depth, post-launch drift
 - Competition: multi-vendor spread, first-party premium, marketplace premium
@@ -130,7 +130,7 @@ Each KPI returns its value, interquartile range, population, week, month and vs-
   add(
     "get_index_constituents",
     "Index basket",
-    `What sits inside an index basket this week. Free tier: the composition (SKUs, models and vendors, split by channel, origin, tier and license). ${PRO_NAME}: the model-by-model basket with the vendors selling each model.
+    `What sits inside an index basket this week. Free tier: the composition (SKUs, models and vendors, split by channel, origin, tier and license). Subscribers: the model-by-model basket with the vendors selling each model.
 
 Examples:
   - "What is in the flagship index?" -> index_code="FLG"
@@ -160,7 +160,7 @@ Examples:
   add(
     "search_models",
     "Search models and prices",
-    `Search every priced SKU by modality, vendor, channel, creator, family, tier, license, origin, reasoning, open weights, direction, maximum price and minimum context window. Cheapest first. ${TIERED} ${UNITS}
+    `Search every priced SKU by modality, vendor, channel, model developer, family, tier, license, origin, reasoning, open weights, direction, maximum price and minimum context window. Cheapest first. ${TIERED} ${UNITS}
 
 Examples:
   - "Open-weight text models under $0.0005 per 1,000 output tokens" -> open_source="true", modality="Text", direction="Output", max_price=0.0005
@@ -172,7 +172,7 @@ Examples:
   add(
     "get_model_detail",
     "Model detail",
-    `One model in depth: specs (creator, origin, tier, license, context window, output limit, training cutoff, modalities), the Attic Standard indexes it belongs to, and its price at every vendor. ${TIERED}`,
+    `One model in depth: specs (model developer, origin, tier, license, context window, output limit, training cutoff, modalities), the Attic Standard indexes it belongs to, and its price at every vendor. ${TIERED}`,
     getModelDetailSchema,
     handleGetModelDetail
   );

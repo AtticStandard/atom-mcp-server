@@ -16,7 +16,7 @@ export const searchModelsSchema = {
   modality: z.string().optional().describe("Text, Multimodal, Image, Video, Audio, Voice"),
   vendor: z.string().optional().describe("Vendor name or id"),
   channel: z.string().optional().describe("'Model developer', 'Cloud marketplace', 'Inference platform' or 'Neocloud'"),
-  creator: z.string().optional().describe("Model creator (the lab that built the model)"),
+  creator: z.string().optional().describe("Model developer: the vendor that built the model"),
   model_family: z.string().optional().describe("Model family, e.g. 'Llama', 'Qwen', 'Claude'"),
   tier: z.string().optional().describe("Lineup tier: 'Flagship', 'Core' or 'Compact'"),
   license: z.string().optional().describe("License class, e.g. 'open', 'restricted', 'proprietary'"),

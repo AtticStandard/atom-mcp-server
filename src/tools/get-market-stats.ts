@@ -140,7 +140,7 @@ export async function handleGetMarketStats(
     },
     skus_by_modality: modalities,
     price_distribution: distribution,
-    note: "Prices are in each group's own unit (per 1,000 tokens for token models). Distributions cover USD-quoted SKUs only; SKUs of services quoted in other currencies (tracked, no published index yet) are counted in coverage. A vendor is a company; a pricing service is one price list, and some vendors publish several (for example a cloud's separate AI services, or a separate list for mainland China). Vendors are tracked weekly; those quoting only in a currency with no published index yet are tracked but not in an index. Groups with fewer than 20 SKUs are left out.",
+    note: "Prices are in each group's own unit (per 1,000 tokens for token models). Distributions cover USD-quoted SKUs only; SKUs of services quoted in other currencies (tracked, no published index yet) are counted in coverage. A vendor is a company; a pricing service is one price list, and some vendors publish several (for example a cloud's separate AI services, or a separate list for mainland China). Vendors quoting only in a currency with no published index yet are tracked but not in an index. Groups with fewer than 20 SKUs are left out.",
   };
 
   if (tier === "paid") {
