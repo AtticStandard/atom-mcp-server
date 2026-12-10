@@ -42,7 +42,7 @@ export async function handleGetModelDetail(params: z.infer<z.ZodObject<typeof ge
   const specs = {
     anchor_model_id: m.model_id,
     model_name: m.model_name,
-    creator: m.creator,
+    model_developer: m.creator,
     origin: m.creator_country,
     family: m.model_family,
     tier: m.tier ? TIER_LABELS[m.tier] || m.tier : null,

@@ -8,13 +8,12 @@
 // ============================================================
 
 export const SERVER_NAME = "attic-standard-mcp";
-export const SERVER_VERSION = "2.1.0";
+export const SERVER_VERSION = "2.2.0";
 
 export const BRAND = "Attic Standard";
-export const PRO_NAME = "Attic Standard MCP PRO";
-export const PRO_PRICE = "$500/month";
+export const PRO_NAME = "Attic Standard subscriber";
 export const SITE = "https://atticstandard.com";
-export const MCP_PAGE = `${SITE}/mcp`;
+export const TERMINAL_PAGE = `${SITE}/terminal`;
 export const METHODOLOGY_PAGE = `${SITE}/methodology`;
 
 /** Public icon served by this server (assets/icon.png). */
@@ -22,7 +21,7 @@ export const ICON_PATH = "/favicon.png";
 export const PUBLIC_URL = "https://mcp.atticstandard.com";
 
 export const UPGRADE_LABEL = `[${PRO_NAME}]`;
-export const UPGRADE_MESSAGE = `Vendor names, model names and SKU-level prices are available in ${PRO_NAME} (${PRO_PRICE}). ${MCP_PAGE}`;
+export const UPGRADE_MESSAGE = `Vendor names, model names and SKU-level prices are available to Attic Standard subscribers, as in the Terminal. ${TERMINAL_PAGE}`;
 
 export const INDEX_FAMILIES = [
   "Modality",
@@ -59,23 +58,23 @@ export const LICENSE_LABELS: Record<string, string> = {
 /** Market KPI definitions, keyed by kpi_market_snapshot.kpi_code (methodology section 4.2). */
 export const MARKET_KPIS: Record<string, { label: string; group: string; definition: string }> = {
   output_premium: { label: "Output premium", group: "Price structure",
-    definition: "The share of token models whose output rate is more than four times their input rate." },
+    definition: "Share of token models whose output rate is more than four times their input rate." },
   caching_discount: { label: "Caching discount", group: "Price structure",
-    definition: "The median saving of cached input against the same model's standard input rate, across models sold with both." },
+    definition: "Median saving of cached input against the same model's standard input rate." },
   caching_availability: { label: "Caching availability", group: "Price structure",
-    definition: "The share of token models sold with a cached input rate by at least one company." },
+    definition: "Share of token models sold with a cached input rate by at least one vendor." },
   repricing_activity: { label: "Repricing activity", group: "Price dynamics",
-    definition: "The share of listings present now and thirteen weeks earlier whose price made a lasting change in between, with the share of those changes that were cuts." },
+    definition: "Share of listings with a lasting price change over the last thirteen weeks." },
   repricing_depth: { label: "Repricing depth", group: "Price dynamics",
-    definition: "The median size of the lasting price changes made over the last thirteen weeks." },
+    definition: "Median size of lasting price changes over the last thirteen weeks." },
   post_launch_drift: { label: "Post-launch drift", group: "Price dynamics",
-    definition: "The share of models launched four to thirteen weeks ago whose market price is now below their launch week." },
+    definition: "Share of models launched four to thirteen weeks ago now priced below launch week." },
   multivendor_spread: { label: "Multi-vendor spread", group: "Competition",
-    definition: "For models sold by two or more companies, the median ratio of the highest company's input price to the lowest." },
+    definition: "Median saving of the lowest vendor's price against the highest on the same model." },
   first_party_premium: { label: "First-party premium", group: "Competition",
-    definition: "The share of models priced higher by their creator than by the median independent host, an inference platform or neocloud selling the same model." },
+    definition: "Share of models priced higher by the vendor that built them than by independent hosts." },
   marketplace_premium: { label: "Marketplace premium", group: "Competition",
-    definition: "The share of models priced higher on a cloud marketplace than by the median independent host selling the same model." },
+    definition: "Share of models priced higher on a cloud marketplace than by independent hosts." },
 };
 
 export const BASE_MONTH = "2026-05";

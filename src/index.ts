@@ -56,7 +56,7 @@ async function runHTTP(): Promise<void> {
     res
       .type("html")
       .send(
-        `<!doctype html><html><head><meta charset="utf-8"><title>Attic Standard MCP</title><link rel="icon" type="image/png" href="${ICON_PATH}"><link rel="apple-touch-icon" href="${ICON_PATH}"></head><body style="font-family:sans-serif"><p>Attic Standard MCP server. Connect your MCP client to <code>/mcp</code>. <a href="${SITE}/mcp">atticstandard.com/mcp</a></p></body></html>`
+        `<!doctype html><html><head><meta charset="utf-8"><title>Attic Standard MCP</title><link rel="icon" type="image/png" href="${ICON_PATH}"><link rel="apple-touch-icon" href="${ICON_PATH}"></head><body style="font-family:sans-serif"><p>Attic Standard MCP server. Connect your MCP client to <code>/mcp</code>. <a href="${SITE}">atticstandard.com</a></p></body></html>`
       );
   });
 

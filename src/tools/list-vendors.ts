@@ -57,7 +57,7 @@ export async function handleListVendors(params: z.infer<z.ZodObject<typeof listV
     pricing_currency: v.pricing_currency || "USD",
     index_status:
       String(v.status || "").toLowerCase() === "tracking"
-        ? "Tracked weekly; no published index in this currency yet"
+        ? "Tracked; no published index in this currency yet"
         : "In published indexes",
   }));
 
